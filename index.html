@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#10243a">
+  <meta name="description" content="PIPING CONTROL - Control y gestión de operaciones">
+  <title>PIPING CONTROL</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #eef2f6;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+    }
+
+    .header {
+      min-height: 64px;
+      background: linear-gradient(135deg, #10243a, #1b4568);
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.18);
+      z-index: 2;
+    }
+
+    .logo {
+      width: 43px;
+      height: 43px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: white;
+      padding: 3px;
+    }
+
+    .brand {
+      flex: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 1.3px;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 10px;
+      color: #d6e3ee;
+      letter-spacing: 1px;
+    }
+
+    .status {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #50d890;
+      box-shadow: 0 0 8px #50d890;
+    }
+
+    .content {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      background: #eef2f6;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #eef2f6;
+    }
+
+    .loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      color: #173653;
+      background: #eef2f6;
+      z-index: 1;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .spinner {
+      width: 35px;
+      height: 35px;
+      border: 4px solid #d5e0e9;
+      border-top-color: #26734d;
+      border-radius: 50%;
+      animation: girar .8s linear infinite;
+    }
+
+    @keyframes girar {
+      to { transform: rotate(360deg); }
+    }
+
+    .footer {
+      min-height: 25px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #10243a;
+      color: #c8d5df;
+      font-size: 10px;
+      letter-spacing: .5px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <header class="header">
+      <img
+        class="logo"
+        src="https://lh3.googleusercontent.com/d/1KGcPPGHdFN-KhZ_vTytGAU4Mp6P2hGQ4=w1000"
+        alt="Piping Control"
+      >
+
+      <div class="brand">
+        <h1>PIPING CONTROL</h1>
+        <p>CONTROL Y GESTIÓN DE OPERACIONES</p>
+      </div>
+
+      <div class="status" title="Sistema"></div>
+    </header>
+
+    <main class="content">
+
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <strong>Iniciando PIPING CONTROL</strong>
+        <span>Conectando con el sistema...</span>
+      </div>
+
+      <iframe
+        id="sistema"
+        title="Sistema Piping Control"
+        src="https://script.google.com/macros/s/AKfycbzbCe76COvwktO-W3ppdi2279NVeBTxvW_hmTYa-YCFvrk5tdHDlMSKTFPE1VsItEAQ/exec"
+        allow="clipboard-read; clipboard-write"
+        onload="document.getElementById('loading').style.display='none'">
+      </iframe>
+
+    </main>
+
+    <footer class="footer">
+      PIPING CONTROL · SISTEMA DE GESTIÓN
+    </footer>
+
+  </div>
+</body>
+</html>
