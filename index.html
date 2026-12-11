@@ -9,294 +9,371 @@
 <title>PIPING CONTROL</title>
 
 <style>
-:root {
-  --navy:#10243a;
-  --blue:#1b4568;
-  --green:#26734d;
-  --gold:#e5ad27;
-  --bg:#edf2f7;
-  --text:#243447;
-  --muted:#718096;
-  --white:#fff;
+:root{
+--navy:#10243a;
+--blue:#183b5b;
+--yellow:#f2b600;
+--green:#26734d;
+--background:#eef2f6;
+--white:#ffffff;
+--text:#243447;
+--muted:#718096;
 }
 
-* { box-sizing:border-box; }
+*{box-sizing:border-box}
 
-body {
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--text);
+body{
+margin:0;
+font-family:Arial,Helvetica,sans-serif;
+background:var(--background);
+color:var(--text);
 }
 
-header {
-  background:linear-gradient(135deg,var(--navy),var(--blue));
-  color:white;
-  padding:18px 20px;
-  border-bottom:4px solid var(--gold);
+.hero{
+background:linear-gradient(135deg,#10243a,#1b4568);
+color:white;
+padding:30px 20px 38px;
+text-align:center;
+border-bottom:5px solid var(--yellow);
 }
 
-.header-inner {
-  max-width:1100px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  gap:13px;
+.logo{
+width:105px;
+height:105px;
+object-fit:contain;
+border-radius:18px;
+background:white;
+padding:5px;
+margin-bottom:12px;
 }
 
-.logo {
-  width:55px;
-  height:55px;
-  object-fit:contain;
-  background:white;
-  border-radius:12px;
-  padding:3px;
+.hero h1{
+margin:5px 0;
+font-size:30px;
+letter-spacing:2px;
+font-weight:800;
 }
 
-.brand h1 {
-  margin:0;
-  font-size:21px;
-  letter-spacing:1.5px;
+.hero p{
+margin:8px 0 0;
+color:#d9e5ef;
+font-size:14px;
+letter-spacing:1px;
 }
 
-.brand p {
-  margin:5px 0 0;
-  font-size:10px;
-  letter-spacing:1px;
-  color:#d7e4ee;
+.container{
+max-width:1050px;
+margin:auto;
+padding:28px 18px 35px;
 }
 
-main {
-  max-width:1100px;
-  margin:auto;
-  padding:25px 17px 35px;
+.section-title{
+font-size:19px;
+color:var(--navy);
+margin:5px 0 18px;
+font-weight:800;
 }
 
-.welcome {
-  margin-bottom:23px;
+.main-access{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+background:linear-gradient(120deg,#26734d,#1d6040);
+color:white;
+text-decoration:none;
+border-radius:16px;
+padding:27px 30px;
+margin-bottom:30px;
+box-shadow:0 6px 18px rgba(38,115,77,.22);
+border-left:6px solid var(--yellow);
+transition:transform .2s,box-shadow .2s;
 }
 
-.welcome h2 {
-  color:var(--navy);
-  font-size:23px;
-  margin:0 0 7px;
+.main-access:hover{
+transform:translateY(-2px);
+box-shadow:0 9px 22px rgba(38,115,77,.28);
 }
 
-.welcome p {
-  color:var(--muted);
-  margin:0;
-  font-size:14px;
-  line-height:1.5;
+.main-access:active,.module:active,.quick-link:active{
+transform:scale(.98);
 }
 
-.main-card {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  background:linear-gradient(120deg,#26734d,#1c5c3e);
-  color:white;
-  text-decoration:none;
-  border-radius:17px;
-  padding:24px;
-  margin-bottom:27px;
-  border-left:5px solid var(--gold);
-  box-shadow:0 6px 18px rgba(25,80,55,.16);
-  transition:.2s;
+.main-access h2{
+margin:0 0 9px;
+font-size:23px;
+letter-spacing:.4px;
 }
 
-.main-card:active,.module:active,.tool:active {
-  transform:scale(.98);
+.main-access p{
+margin:0;
+color:#e2f1e9;
+font-size:14px;
+line-height:1.5;
 }
 
-.main-card h3 {
-  font-size:20px;
-  margin:0 0 8px;
+.main-icon{
+flex:none;
+width:70px;
+height:70px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:rgba(255,255,255,.15);
+border-radius:14px;
+font-size:38px;
 }
 
-.main-card p {
-  font-size:13px;
-  line-height:1.5;
-  margin:0;
-  color:#e0f0e7;
+.access-label{
+display:inline-block;
+margin-top:14px;
+padding:9px 15px;
+background:white;
+color:#26734d;
+border-radius:7px;
+font-size:13px;
+font-weight:800;
 }
 
-.main-icon {
-  flex-shrink:0;
-  width:58px;
-  height:58px;
-  display:grid;
-  place-items:center;
-  border-radius:14px;
-  background:#ffffff25;
-  font-size:30px;
+.modules{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:17px;
 }
 
-.section-title {
-  color:var(--navy);
-  font-size:15px;
-  font-weight:800;
-  letter-spacing:.7px;
-  margin:25px 0 14px;
+.module{
+display:block;
+background:var(--white);
+border-radius:15px;
+overflow:hidden;
+text-decoration:none;
+color:var(--text);
+box-shadow:0 4px 13px rgba(16,36,58,.10);
+transition:transform .2s,box-shadow .2s;
 }
 
-.modules {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
+.module:hover{
+transform:translateY(-3px);
+box-shadow:0 7px 18px rgba(16,36,58,.15);
 }
 
-.module {
-  display:block;
-  text-decoration:none;
-  color:var(--text);
-  background:white;
-  border-radius:15px;
-  padding:18px 15px;
-  min-height:135px;
-  border:1px solid #e1e8ef;
-  box-shadow:0 3px 10px rgba(16,36,58,.06);
-  transition:.2s;
+.module img{
+display:block;
+width:100%;
+height:145px;
+object-fit:cover;
+background:#dce3ea;
 }
 
-.module-icon {
-  width:43px;
-  height:43px;
-  display:grid;
-  place-items:center;
-  border-radius:12px;
-  background:#edf3f7;
-  font-size:23px;
-  margin-bottom:12px;
+.module-info{
+padding:15px;
+border-top:3px solid var(--yellow);
 }
 
-.module h3 {
-  margin:0 0 6px;
-  font-size:15px;
-  color:var(--navy);
+.module-info h3{
+margin:0 0 6px;
+font-size:16px;
+color:var(--navy);
 }
 
-.module p {
-  margin:0;
-  font-size:11px;
-  color:var(--muted);
-  line-height:1.4;
+.module-info p{
+margin:0;
+font-size:12px;
+color:var(--muted);
+line-height:1.4;
 }
 
-.tools {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:11px;
+.quick-section{
+margin-top:30px;
 }
 
-.tool {
-  background:var(--navy);
-  color:white;
-  text-decoration:none;
-  padding:16px 12px;
-  border-radius:12px;
-  font-size:12px;
-  font-weight:bold;
-  text-align:center;
-  border-bottom:3px solid var(--gold);
-  transition:.2s;
+.quick-links{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
 }
 
-footer {
-  text-align:center;
-  color:#8794a2;
-  font-size:10px;
-  padding:20px 10px;
+.quick-link{
+display:block;
+background:var(--navy);
+color:white;
+padding:18px 12px;
+border-radius:11px;
+text-align:center;
+text-decoration:none;
+font-weight:bold;
+font-size:13px;
+border-bottom:3px solid var(--yellow);
+transition:background .2s,transform .2s;
 }
 
-@media(min-width:700px) {
-  .modules { grid-template-columns:repeat(4,minmax(0,1fr)); }
-  main { padding-top:35px; }
+.quick-link:hover{
+background:var(--blue);
 }
 
-@media(max-width:360px) {
-  .modules,.tools { grid-template-columns:1fr; }
-  .brand h1 { font-size:18px; }
+footer{
+text-align:center;
+padding:20px 10px;
+color:#7b8794;
+font-size:11px;
+}
+
+@media(min-width:700px){
+.modules{
+grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+.module img{
+height:165px;
+}
+}
+
+@media(max-width:480px){
+.main-access{
+padding:23px 18px;
+}
+
+.main-access h2{
+font-size:19px;
+}
+
+.main-icon{
+width:55px;
+height:55px;
+font-size:30px;
+}
+}
+
+@media(max-width:360px){
+.modules,.quick-links{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:25px;
+}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="header-inner">
-    <img class="logo"
-      src="https://lh3.googleusercontent.com/d/1KGcPPGHdFN-KhZ_vTytGAU4Mp6P2hGQ4=w1000"
-      alt="Logo Piping Control">
-    <div class="brand">
-      <h1>PIPING CONTROL</h1>
-      <p>CONTROL Y GESTIÓN DE OPERACIONES</p>
-    </div>
-  </div>
+<header class="hero">
+
+<img
+class="logo"
+src="https://lh3.googleusercontent.com/d/1KGcPPGHdFN-KhZ_vTytGAU4Mp6P2hGQ4=w1000"
+alt="Logo Piping Control"
+>
+
+<h1>PIPING CONTROL</h1>
+<p>CONTROL Y GESTIÓN DE OPERACIONES</p>
+
 </header>
 
-<main>
+<main class="container">
 
-  <section class="welcome">
-    <h2>Panel de operaciones</h2>
-    <p>Bienvenido al sistema de control y seguimiento de trabajos de Piping.</p>
-  </section>
+<a class="main-access"
+href="https://script.google.com/macros/s/AKfycbzbCe76COvwktO-W3ppdi2279NVeBTxvW_hmTYa-YCFvrk5tdHDlMSKTFPE1VsItEAQ/exec?pagina=Actividades">
 
-  <a class="main-card"
-    href="https://script.google.com/macros/s/AKfycbzbCe76COvwktO-W3ppdi2279NVeBTxvW_hmTYa-YCFvrk5tdHDlMSKTFPE1VsItEAQ/exec?pagina=Actividades">
-    <div>
-      <h3>Registro de actividades</h3>
-      <p>Registra los trabajos ejecutados por la cuadrilla y documenta los avances del turno.</p>
-    </div>
-    <div class="main-icon">📋</div>
-  </a>
+<div>
+<h2>REGISTRO DE ACTIVIDADES</h2>
+<p>
+Registra los trabajos ejecutados por la cuadrilla,
+controla avances y documenta las actividades del turno.
+</p>
+<span class="access-label">INGRESAR AL REGISTRO →</span>
+</div>
 
-  <h2 class="section-title">MÓDULOS DE TRABAJO</h2>
+<div class="main-icon">📋</div>
 
-  <section class="modules">
+</a>
 
-    <a class="module" href="https://script.google.com/macros/s/AKfycbzbCe76COvwktO-W3ppdi2279NVeBTxvW_hmTYa-YCFvrk5tdHDlMSKTFPE1VsItEAQ/exec?pagina=Fabricacion">
-      <div class="module-icon">🛠️</div>
-      <h3>Fabricación</h3>
-      <p>Registro de trabajos de fabricación.</p>
-    </a>
+<h2 class="section-title">MÓDULOS DE TRABAJO</h2>
 
-    <a class="module" href="https://script.google.com/macros/s/AKfycbzbCe76COvwktO-W3ppdi2279NVeBTxvW_hmTYa-YCFvrk5tdHDlMSKTFPE1VsItEAQ/exec?pagina=Termofusion">
-      <div class="module-icon">♨️</div>
-      <h3>Termofusión HDPE</h3>
-      <p>Control de parámetros y uniones.</p>
-    </a>
+<section class="modules">
 
-    <a class="module" href="https://script.google.com/macros/s/AKfycbzbCe76COvwktO-W3ppdi2279NVeBTxvW_hmTYa-YCFvrk5tdHDlMSKTFPE1VsItEAQ/exec?pagina=Montaje">
-      <div class="module-icon">🏗️</div>
-      <h3>Montaje</h3>
-      <p>Control de trabajos de montaje.</p>
-    </a>
+<a class="module"
+href="https://script.google.com/macros/s/AKfycbzbCe76COvwktO-W3ppdi2279NVeBTxvW_hmTYa-YCFvrk5tdHDlMSKTFPE1VsItEAQ/exec?pagina=Fabricacion">
 
-    <a class="module" href="https://script.google.com/macros/s/AKfycbzbCe76COvwktO-W3ppdi2279NVeBTxvW_hmTYa-YCFvrk5tdHDlMSKTFPE1VsItEAQ/exec?pagina=ReporteDiario">
-      <div class="module-icon">📊</div>
-      <h3>Historial de reportes</h3>
-      <p>Consulta y descarga de reportes.</p>
-    </a>
+<img
+src="https://lh3.googleusercontent.com/d/10XhN0joFNRUue67vVowzl02txDFAh9Eg=w1000"
+alt="Fabricación"
+>
 
-  </section>
+<div class="module-info">
+<h3>Fabricación</h3>
+<p>Registro de trabajos de fabricación y soldadura.</p>
+</div>
+</a>
 
-  <h2 class="section-title">HERRAMIENTAS DE CONSULTA</h2>
+<a class="module"
+href="https://script.google.com/macros/s/AKfycbzbCe76COvwktO-W3ppdi2279NVeBTxvW_hmTYa-YCFvrk5tdHDlMSKTFPE1VsItEAQ/exec?pagina=Termofusion">
 
-  <section class="tools">
-    <a class="tool" href="https://script.google.com/macros/s/AKfycbzbCe76COvwktO-W3ppdi2279NVeBTxvW_hmTYa-YCFvrk5tdHDlMSKTFPE1VsItEAQ/exec?pagina=Busqueda">
-      🔎 BÚSQUEDA DE REGISTROS
-    </a>
+<img
+src="https://lh3.googleusercontent.com/d/1_GjxdZBktMjiC1ZzLWM6oG4qZhTO4j9Y=w1000"
+alt="Termofusión HDPE"
+>
 
-    <a class="tool" href="https://script.google.com/macros/s/AKfycbzbCe76COvwktO-W3ppdi2279NVeBTxvW_hmTYa-YCFvrk5tdHDlMSKTFPE1VsItEAQ/exec?pagina=Isometricos">
-      📐 BIBLIOTECA DE ISOMÉTRICOS
-    </a>
-  </section>
+<div class="module-info">
+<h3>Termofusión HDPE</h3>
+<p>Control de parámetros y registros de uniones.</p>
+</div>
+</a>
+
+<a class="module"
+href="https://script.google.com/macros/s/AKfycbzbCe76COvwktO-W3ppdi2279NVeBTxvW_hmTYa-YCFvrk5tdHDlMSKTFPE1VsItEAQ/exec?pagina=Montaje">
+
+<img
+src="https://lh3.googleusercontent.com/d/1NgGWun-Xgt-stKE_hONoEYuKyl_hmhid=w1000"
+alt="Montaje e izaje"
+>
+
+<div class="module-info">
+<h3>Montaje</h3>
+<p>Registro y control de actividades de montaje.</p>
+</div>
+</a>
+
+<a class="module"
+href="https://script.google.com/macros/s/AKfycbzbCe76COvwktO-W3ppdi2279NVeBTxvW_hmTYa-YCFvrk5tdHDlMSKTFPE1VsItEAQ/exec?pagina=ReporteDiario">
+
+<img
+src="https://lh3.googleusercontent.com/d/1m5rHZDYwdBwrrC6ksZUyTEyfg1H94V0b=w1000"
+alt="Historial de reportes"
+>
+
+<div class="module-info">
+<h3>Historial de reportes</h3>
+<p>Consulta y descarga los reportes diarios de Piping.</p>
+</div>
+</a>
+
+</section>
+
+<section class="quick-section">
+
+<h2 class="section-title">HERRAMIENTAS DE CONSULTA</h2>
+
+<div class="quick-links">
+
+<a class="quick-link"
+href="https://script.google.com/macros/s/AKfycbzbCe76COvwktO-W3ppdi2279NVeBTxvW_hmTYa-YCFvrk5tdHDlMSKTFPE1VsItEAQ/exec?pagina=Busqueda">
+🔎 BÚSQUEDA DE REGISTROS
+</a>
+
+<a class="quick-link"
+href="https://script.google.com/macros/s/AKfycbzbCe76COvwktO-W3ppdi2279NVeBTxvW_hmTYa-YCFvrk5tdHDlMSKTFPE1VsItEAQ/exec?pagina=Isometricos">
+📐 BIBLIOTECA DE ISOMÉTRICOS
+</a>
+
+</div>
+</section>
 
 </main>
 
 <footer>
-  PIPING CONTROL · SISTEMA DE GESTIÓN
+PIPING CONTROL · Desarrollado por Kevin Valenzuela
 </footer>
 
 </body>
